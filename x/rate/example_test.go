@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hibiken/asynq"
-	"github.com/hibiken/asynq/x/rate"
+	"github.com/bluebusy/asynq"
+	"github.com/bluebusy/asynq/x/rate"
 )
 
 type RateLimitError struct {

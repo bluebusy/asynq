@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hibiken/asynq/internal/base"
-	"github.com/hibiken/asynq/internal/errors"
-	"github.com/hibiken/asynq/internal/log"
+	"github.com/bluebusy/asynq/internal/base"
+	"github.com/bluebusy/asynq/internal/errors"
+	"github.com/bluebusy/asynq/internal/log"
 )
 
 type recoverer struct {

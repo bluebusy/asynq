@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hibiken/asynq/internal/base"
-	"github.com/hibiken/asynq/internal/rdb"
-	"github.com/hibiken/asynq/internal/testbroker"
+	"github.com/bluebusy/asynq/internal/base"
+	"github.com/bluebusy/asynq/internal/rdb"
+	"github.com/bluebusy/asynq/internal/testbroker"
 )
 
 func TestSubscriber(t *testing.T) {

@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/hibiken/asynq/internal/base"
-	"github.com/hibiken/asynq/internal/log"
-	"github.com/hibiken/asynq/internal/timeutil"
+	"github.com/bluebusy/asynq/internal/base"
+	"github.com/bluebusy/asynq/internal/log"
+	"github.com/bluebusy/asynq/internal/timeutil"
 )
 
 // heartbeater is responsible for writing process info to redis periodically to
