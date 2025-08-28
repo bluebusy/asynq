@@ -287,17 +287,9 @@ type RedisClientOpt struct {
 	// TLS Config used to connect to a server.
 	// TLS will be negotiated only if this field is set.
 	TLSConfig *tls.Config
-
-	// KeyPrefix is used to prefix all Redis keys for multi-tenancy support.
-	// If empty, no prefix will be used.
-	KeyPrefix string
 }
 
 func (opt RedisClientOpt) MakeRedisClient() interface{} {
-	// Set the key prefix for multi-tenancy support
-	if len(opt.KeyPrefix) > 0 {
-		base.SetKeyPrefix(opt.KeyPrefix)
-	}
 	return redis.NewClient(&redis.Options{
 		Network:      opt.Network,
 		Addr:         opt.Addr,
@@ -369,16 +361,9 @@ type RedisFailoverClientOpt struct {
 	// TLS Config used to connect to a server.
 	// TLS will be negotiated only if this field is set.
 	TLSConfig *tls.Config
-
-	// KeyPrefix is used to prefix all Redis keys for multi-tenancy support.
-	// If empty, no prefix will be used.
-	KeyPrefix string
 }
 
 func (opt RedisFailoverClientOpt) MakeRedisClient() interface{} {
-	if len(opt.KeyPrefix) > 0 {
-		base.SetKeyPrefix(opt.KeyPrefix)
-	}
 	return redis.NewFailoverClient(&redis.FailoverOptions{
 		MasterName:       opt.MasterName,
 		SentinelAddrs:    opt.SentinelAddrs,
@@ -437,16 +422,9 @@ type RedisClusterClientOpt struct {
 	// TLS Config used to connect to a server.
 	// TLS will be negotiated only if this field is set.
 	TLSConfig *tls.Config
-
-	// KeyPrefix is used to prefix all Redis keys for multi-tenancy support.
-	// If empty, no prefix will be used.
-	KeyPrefix string
 }
 
 func (opt RedisClusterClientOpt) MakeRedisClient() interface{} {
-	if len(opt.KeyPrefix) > 0 {
-		base.SetKeyPrefix(opt.KeyPrefix)
-	}
 	return redis.NewClusterClient(&redis.ClusterOptions{
 		Addrs:        opt.Addrs,
 		MaxRedirects: opt.MaxRedirects,
@@ -571,4 +549,9 @@ func (w *ResultWriter) Write(data []byte) (n int, err error) {
 // TaskID returns the ID of the task the ResultWriter is associated with.
 func (w *ResultWriter) TaskID() string {
 	return w.id
+}
+
+// KeyPrefix is used to prefix all Redis keys for multi-tenancy support.
+func SetRedisKeyPrefix(redisKeyPrefix string) {
+	base.SetKeyPrefix(redisKeyPrefix)
 }
